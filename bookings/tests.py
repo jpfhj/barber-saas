@@ -86,3 +86,9 @@ class FlowTests(BaseCase):
         self.client.force_login(self.user)
         r = self.client.get(reverse("bookings:dashboard") + f"?date={self.day.isoformat()}")
         self.assertContains(r, "Luis")
+
+
+class HealthTests(TestCase):
+    def test_healthz_any_host(self):
+        r = self.client.get("/healthz/", HTTP_HOST="healthcheck.interno")
+        self.assertEqual(r.status_code, 200)

@@ -1,7 +1,7 @@
 """Configuración de Django para barber-saas.
 
 Todo lo que cambia entre desarrollo y producción se lee de variables de entorno.
-Ver .env.example y render.yaml.
+Ver .env.example y railway.json.
 """
 
 import os
@@ -31,11 +31,11 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
-# Render publica el dominio del servicio en esta variable.
-RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
-if RENDER_HOST:
-    ALLOWED_HOSTS.append(RENDER_HOST)
-    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_HOST}")
+# Railway publica el dominio del servicio en esta variable.
+PUBLIC_DOMAIN = os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+if PUBLIC_DOMAIN:
+    ALLOWED_HOSTS.append(PUBLIC_DOMAIN)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{PUBLIC_DOMAIN}")
 
 
 INSTALLED_APPS = [
@@ -50,6 +50,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "config.health.HealthCheckMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -80,7 +81,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 
-# Base de datos: PostgreSQL si existe DATABASE_URL (Render), SQLite en local.
+# Base de datos: PostgreSQL si existe DATABASE_URL (Railway), SQLite en local.
 DATABASES = {
     "default": dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
@@ -109,7 +110,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Archivos subidos (logos, fotos).
-# En Render el disco se borra en cada despliegue: en producción hay que usar
+# En Railway el disco se borra en cada despliegue: en producción hay que usar
 # un almacenamiento externo compatible con S3 (Cloudflare R2, AWS S3...).
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"

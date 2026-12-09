@@ -5,7 +5,7 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-    help = "Crea el superusuario a partir de variables de entorno si aún no existe (para Render)."
+    help = "Crea el superusuario a partir de variables de entorno si aún no existe (para Railway)."
 
     def handle(self, *args, **opts):
         username = os.environ.get("DJANGO_SUPERUSER_USERNAME")

@@ -16,6 +16,6 @@ urlpatterns = [
 ]
 
 # Sin almacenamiento externo, Django sirve las imágenes subidas desde el disco.
-# Sirve para desarrollo y demos; en Render ese disco se borra en cada despliegue.
+# Sirve para desarrollo y demos; en Railway ese disco se borra en cada despliegue.
 if "FileSystemStorage" in settings.STORAGES["default"]["BACKEND"]:
     urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT})]

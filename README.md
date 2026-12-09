@@ -40,18 +40,25 @@ Durante el desarrollo de estilos: `npm run css:watch`. El CSS compilado (`static
 python manage.py test
 ```
 
-## Despliegue en Render
+## Despliegue en Railway
 
-1. Crea una cuenta en https://render.com e inicia sesión con GitHub.
-2. **New → Blueprint** y elige el repositorio `barber-saas`. Render lee `render.yaml` y crea la app web y la base de datos PostgreSQL.
-3. Cuando lo pida, define `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD` y `DJANGO_SUPERUSER_EMAIL`: ese será tu usuario de `/admin/`.
-4. Pulsa **Apply**. Cada `push` a `main` vuelve a desplegar solo.
+El proyecto se despliega con el `Dockerfile` (Railway lo detecta por `railway.json`). Al arrancar, `start.sh` aplica migraciones, crea el superusuario si no existe y levanta gunicorn. `/healthz/` responde al chequeo de salud.
 
-`build.sh` instala dependencias, recopila estáticos, aplica migraciones y crea el superusuario si no existe.
+1. Crea una cuenta en https://railway.com e inicia sesión con GitHub.
+2. **New Project → Deploy from GitHub repo** y elige `barber-saas`.
+3. En el mismo proyecto: **+ Create → Database → PostgreSQL**.
+4. En el servicio `barber-saas`, pestaña **Variables**, agrega:
+   - `DATABASE_URL` = `${{Postgres.DATABASE_URL}}` (referencia a la base de datos)
+   - `DJANGO_DEBUG` = `0`
+   - `DJANGO_SECRET_KEY` = una cadena larga y aleatoria
+   - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL`
+5. Pestaña **Settings → Networking → Generate Domain** para obtener la URL pública.
 
-**Imágenes subidas:** el disco de Render se borra en cada despliegue. Para producción configura un almacenamiento compatible con S3 (por ejemplo Cloudflare R2) con las variables `S3_*` de `.env.example`.
+Cada `push` a `main` vuelve a desplegar solo.
 
-**Plan gratuito:** sirve para pruebas y demos. La app se suspende tras un rato sin visitas y tarda en despertar, y la base de datos gratuita tiene fecha de vencimiento. Revisa las condiciones vigentes en Render antes de poner clientes reales.
+Si Railway no expone `RAILWAY_PUBLIC_DOMAIN` o usas un dominio propio, define `DJANGO_ALLOWED_HOSTS` y `DJANGO_CSRF_TRUSTED_ORIGINS` (este último con `https://`).
+
+**Imágenes subidas:** el disco del contenedor se borra en cada despliegue. Para producción configura un almacenamiento compatible con S3 (por ejemplo Cloudflare R2) con las variables `S3_*` de `.env.example`.
 
 ## Próximos pasos
 
