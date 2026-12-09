@@ -1,6 +1,9 @@
 from django.conf import settings
+from django.core.validators import RegexValidator
 from django.db import models
 from django.utils.text import slugify
+
+hex_color = RegexValidator(r"^#[0-9a-fA-F]{6}$", "Usa un color en formato #RRGGBB.")
 
 
 class Barbershop(models.Model):
@@ -24,9 +27,9 @@ class Barbershop(models.Model):
     tagline = models.CharField("eslogan", max_length=200, blank=True)
     description = models.TextField("descripción", blank=True)
     logo = models.ImageField(upload_to="logos/", blank=True)
-    primary_color = models.CharField("color principal", max_length=7, default="#111827")
-    accent_color = models.CharField("color de acento", max_length=7, default="#d97706")
-    template = models.CharField(max_length=20, choices=Template.choices, default=Template.CLASSIC)
+    primary_color = models.CharField("color principal", max_length=7, default="#111827", validators=[hex_color])
+    accent_color = models.CharField("color de acento", max_length=7, default="#d97706", validators=[hex_color])
+    template = models.CharField("plantilla", max_length=20, choices=Template.choices, default=Template.CLASSIC)
     address = models.CharField("dirección", max_length=200, blank=True)
     city = models.CharField("ciudad", max_length=80, blank=True)
     whatsapp = models.CharField("WhatsApp", max_length=20, blank=True, help_text="Con indicativo, ej. 573001234567")

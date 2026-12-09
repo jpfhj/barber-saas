@@ -8,10 +8,10 @@
   <script src="{% static 'js/htmx.min.js' %}" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body class="bg-stone-50 text-stone-900 min-h-screen">
+<body class="{% block body_class %}bg-stone-50 text-stone-900{% endblock %} min-h-screen">
   {% if messages %}
     <div class="max-w-xl mx-auto mt-4 px-4">
-      {% for m in messages %}<div class="rounded-lg bg-red-100 text-red-800 px-4 py-3 mb-2">{{ m }}</div>{% endfor %}
+      {% for m in messages %}<div class="rounded-lg px-4 py-3 mb-2 {% if m.tags == 'success' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">{{ m }}</div>{% endfor %}
     </div>
   {% endif %}
   {% block content %}{% endblock %}

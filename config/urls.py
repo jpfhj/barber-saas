@@ -12,4 +12,5 @@ urlpatterns = [
     path("salir/", auth_views.LogoutView.as_view(), name="logout"),
     path("", include("shops.urls")),
     path("", include("bookings.urls")),
+    path("panel/", include("shops.panel_urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

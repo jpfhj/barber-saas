@@ -1,0 +1,51 @@
+{% extends "panel/base.html" %}
+{% block panel %}
+<form method="post" enctype="multipart/form-data" class="space-y-8">
+  {% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="rounded-lg bg-red-100 text-red-800 px-4 py-3">{{ e }}</p>{% endfor %}
+
+  <section class="bg-white rounded-xl shadow-sm p-5 space-y-4">
+    <h2 class="font-semibold text-lg">Información</h2>
+    {% include "panel/_field.html" with field=form.name %}
+    {% include "panel/_field.html" with field=form.tagline %}
+    {% include "panel/_field.html" with field=form.description %}
+    <div>
+      <p class="text-sm font-medium mb-1">Logo</p>
+      {% if shop.logo %}<img src="{{ shop.logo.url }}" alt="Logo" class="h-16 mb-2">{% endif %}
+      {{ form.logo }}
+      {% for e in form.logo.errors %}<p class="text-sm text-red-700 mt-1">{{ e }}</p>{% endfor %}
+      <p class="text-xs text-stone-500 mt-1">JPG o PNG, máximo 2 MB.</p>
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl shadow-sm p-5 space-y-4">
+    <h2 class="font-semibold text-lg">Diseño</h2>
+    {% include "panel/_field.html" with field=form.template %}
+    <div class="flex gap-8">
+      {% include "panel/_field.html" with field=form.primary_color %}
+      {% include "panel/_field.html" with field=form.accent_color %}
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl shadow-sm p-5 space-y-4">
+    <h2 class="font-semibold text-lg">Contacto y ubicación</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {% include "panel/_field.html" with field=form.address %}
+      {% include "panel/_field.html" with field=form.city %}
+      {% include "panel/_field.html" with field=form.whatsapp %}
+      {% include "panel/_field.html" with field=form.instagram %}
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl shadow-sm p-5 space-y-4">
+    <h2 class="font-semibold text-lg">Horario de atención</h2>
+    <div class="grid sm:grid-cols-3 gap-4">
+      {% include "panel/_field.html" with field=form.opening_time %}
+      {% include "panel/_field.html" with field=form.closing_time %}
+      {% include "panel/_field.html" with field=form.slot_minutes %}
+    </div>
+  </section>
+
+  <button class="w-full sm:w-auto rounded-lg bg-stone-900 text-white px-8 py-3 font-semibold">Guardar cambios</button>
+</form>
+{% endblock %}

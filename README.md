@@ -6,7 +6,11 @@ Plataforma para crear la página web de una barbería con agenda de citas en lí
 
 - **Página pública por barbería** en `/b/<slug>/`, generada a partir de plantillas (`classic`, `modern`) con los colores y datos de cada negocio.
 - **Reserva de citas** en `/b/<slug>/reservar/`: horas libres calculadas según el horario, la duración del servicio y las citas existentes (sin cruces). Pide consentimiento de tratamiento de datos (Ley 1581 de 2012).
-- **Panel del dueño** en `/panel/`: agenda del día y cambio de estado de cada cita.
+- **Panel del dueño** en `/panel/`:
+  - **Agenda**: citas del día y cambio de estado.
+  - **Mi página**: nombre, eslogan, descripción, logo, plantilla, colores, contacto y horario.
+  - **Servicios** y **Barberos**: crear, editar, ocultar y eliminar (si tienen citas se desactivan en vez de borrarse).
+  - Cada dueño solo puede ver y modificar su propia barbería.
 - **Superadmin** en `/admin/`: alta de barberías, barberos, servicios y control de la membresía. Si la membresía queda cancelada o con pago pendiente, la página deja de mostrarse.
 
 ## Stack
@@ -40,6 +44,5 @@ python manage.py test
 
 - Recordatorios por WhatsApp
 - Cobro de membresía (Wompi / Mercado Pago)
-- Editor de la página desde el panel del dueño
 - Dominio propio / subdominio por barbería
 - Despliegue con PostgreSQL

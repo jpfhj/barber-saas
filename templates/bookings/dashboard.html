@@ -1,15 +1,9 @@
-{% extends "base.html" %}
-{% block content %}
-<main class="max-w-4xl mx-auto px-6 py-10">
-  <div class="flex justify-between items-center">
-    <h1 class="text-2xl font-bold">{% if shop %}{{ shop.name }} · Agenda{% else %}Panel{% endif %}</h1>
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-sm underline">Salir</button></form>
-  </div>
-  {% if not shop %}
-    <p class="mt-6 text-stone-600">Aún no tienes una barbería asignada.</p>
-  {% else %}
-  <p class="mt-1 text-sm"><a class="underline" href="{% url 'shops:shop_page' shop.slug %}">Ver mi página</a> · Membresía: {{ shop.get_membership_status_display }}</p>
-  <form class="mt-6"><input type="date" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()" class="border rounded-lg px-3 py-2"></form>
+{% extends "panel/base.html" %}
+{% block panel %}
+{% if not shop %}
+  <p class="text-stone-600">Aún no tienes una barbería asignada.</p>
+{% else %}
+  <form><input type="date" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()" class="border rounded-lg px-3 py-2"></form>
   <table class="w-full mt-4 bg-white rounded-xl shadow-sm text-left">
     <thead class="text-sm text-stone-500"><tr><th class="p-3">Hora</th><th>Cliente</th><th>Servicio</th><th>Barbero</th><th>Estado</th></tr></thead>
     <tbody>
@@ -27,5 +21,4 @@
     </tbody>
   </table>
   {% endif %}
-</main>
 {% endblock %}

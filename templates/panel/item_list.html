@@ -1,0 +1,28 @@
+{% extends "panel/base.html" %}{% load cop %}
+{% block panel %}
+<div class="flex justify-between items-center mb-4">
+  <h2 class="font-semibold text-lg">{{ cfg.title }}</h2>
+  <a href="{% url 'panel:item_new' kind %}" class="rounded-lg bg-stone-900 text-white px-4 py-2 text-sm">+ Agregar {{ cfg.singular }}</a>
+</div>
+<ul class="bg-white rounded-xl shadow-sm divide-y">
+  {% for item in items %}
+  <li class="flex items-center justify-between gap-3 px-5 py-4 {% if not item.is_active %}opacity-50{% endif %}">
+    <div class="flex items-center gap-3">
+      {% if item.photo %}<img src="{{ item.photo.url }}" alt="" class="w-10 h-10 rounded-full object-cover">{% endif %}
+      <div>
+        <p class="font-medium">{{ item.name }}{% if not item.is_active %} <span class="text-xs">(inactivo)</span>{% endif %}</p>
+        {% if kind == "servicios" %}<p class="text-sm text-stone-500">{{ item.price|cop }} · {{ item.duration_minutes }} min</p>
+        {% elif item.bio %}<p class="text-sm text-stone-500">{{ item.bio }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="flex gap-3 text-sm">
+      <a href="{% url 'panel:item_edit' kind item.pk %}" class="underline">Editar</a>
+      <form method="post" action="{% url 'panel:item_delete' kind item.pk %}" onsubmit="return confirm('¿Eliminar {{ item.name|escapejs }}?')">{% csrf_token %}
+        <button class="text-red-700 underline">Eliminar</button></form>
+    </div>
+  </li>
+  {% empty %}
+  <li class="px-5 py-8 text-center text-stone-500">Aún no hay {{ cfg.title|lower }}.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

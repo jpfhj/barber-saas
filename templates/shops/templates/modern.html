@@ -1,2 +1,55 @@
-{% extends "shops/templates/classic.html" %}
-{% block head %}<style>:root{--primary:{{ shop.primary_color }};--accent:{{ shop.accent_color }}} body{background:#0c0a09;color:#e7e5e4} .bg-white{background:#1c1917!important} .text-stone-700{color:#d6d3d1!important}</style>{% endblock %}
+{% extends "base.html" %}{% load cop %}
+{% block title %}{{ shop.name }}{% endblock %}
+{% block body_class %}bg-stone-950 text-stone-100{% endblock %}
+{% block head %}<style>:root{--primary:{{ shop.primary_color }};--accent:{{ shop.accent_color }}}</style>{% endblock %}
+{% block content %}
+<header class="relative overflow-hidden">
+  <div class="absolute inset-0 opacity-60" style="background:linear-gradient(135deg,var(--primary),transparent 70%)"></div>
+  <div class="relative max-w-4xl mx-auto px-6 pt-20 pb-16">
+    {% if shop.logo %}<img src="{{ shop.logo.url }}" alt="{{ shop.name }}" class="h-16 mb-8">{% endif %}
+    <p class="uppercase tracking-[0.3em] text-xs font-semibold" style="color:var(--accent)">{{ shop.city|default:"Barbería" }}</p>
+    <h1 class="mt-3 text-5xl sm:text-6xl font-black uppercase leading-none">{{ shop.name }}</h1>
+    {% if shop.tagline %}<p class="mt-5 text-lg text-stone-300 max-w-md">{{ shop.tagline }}</p>{% endif %}
+    <a href="{% url 'bookings:booking_page' shop.slug %}" class="inline-block mt-8 px-8 py-3 font-bold uppercase tracking-wide text-white" style="background:var(--accent)">Reservar cita →</a>
+  </div>
+</header>
+<main class="max-w-4xl mx-auto px-6 pb-16 space-y-16">
+  {% if shop.description %}<section class="text-lg text-stone-300 border-l-4 pl-5" style="border-color:var(--accent)">{{ shop.description|linebreaksbr }}</section>{% endif %}
+  <section>
+    <h2 class="text-sm uppercase tracking-[0.3em] text-stone-400 mb-6">Servicios</h2>
+    <ul class="space-y-4">
+      {% for s in services %}
+      <li class="flex items-baseline gap-3">
+        <span class="text-lg font-semibold">{{ s.name }}</span>
+        <span class="flex-1 border-b border-dotted border-stone-700"></span>
+        <span class="text-sm text-stone-400">{{ s.duration_minutes }} min</span>
+        <span class="text-lg font-bold" style="color:var(--accent)">{{ s.price|cop }}</span>
+      </li>
+      {% empty %}<li class="text-stone-400">Pronto publicaremos nuestros servicios.</li>{% endfor %}
+    </ul>
+  </section>
+  {% if barbers %}
+  <section>
+    <h2 class="text-sm uppercase tracking-[0.3em] text-stone-400 mb-6">El equipo</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      {% for b in barbers %}
+      <div class="bg-stone-900 border border-stone-800 p-4">
+        {% if b.photo %}<img src="{{ b.photo.url }}" alt="{{ b.name }}" class="w-full aspect-square object-cover mb-3 grayscale">{% endif %}
+        <p class="font-bold uppercase">{{ b.name }}</p>
+        {% if b.bio %}<p class="text-sm text-stone-400">{{ b.bio }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <section class="bg-stone-900 border border-stone-800 p-6">
+    <h2 class="text-sm uppercase tracking-[0.3em] text-stone-400 mb-4">Visítanos</h2>
+    <p class="text-lg">{{ shop.address }}{% if shop.city %}, {{ shop.city }}{% endif %}</p>
+    <p class="text-stone-400">{{ shop.opening_time|time:"g:i A" }} – {{ shop.closing_time|time:"g:i A" }}</p>
+    <div class="mt-5 flex gap-3">
+      {% if shop.whatsapp %}<a href="https://wa.me/{{ shop.whatsapp }}" class="bg-green-600 text-white px-4 py-2 font-semibold">WhatsApp</a>{% endif %}
+      {% if shop.instagram %}<a href="https://instagram.com/{{ shop.instagram }}" class="border border-stone-600 px-4 py-2 font-semibold">Instagram</a>{% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

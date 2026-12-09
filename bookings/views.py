@@ -93,7 +93,7 @@ def dashboard(request):
     except ValueError:
         day = timezone.localdate()
     appointments = shop.appointments.filter(date=day).select_related("barber", "service", "customer")
-    return render(request, "bookings/dashboard.html", {"shop": shop, "day": day, "appointments": appointments})
+    return render(request, "bookings/dashboard.html", {"shop": shop, "day": day, "appointments": appointments, "section": "agenda"})
 
 
 @login_required
