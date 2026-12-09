@@ -1,0 +1,31 @@
+# Blueprint de Render: crea la app web y la base de datos PostgreSQL.
+# En Render: New > Blueprint > elige este repositorio.
+databases:
+  - name: barber-saas-db
+    plan: free
+    databaseName: barber_saas
+    user: barber_saas
+
+services:
+  - type: web
+    name: barber-saas
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: barber-saas-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false

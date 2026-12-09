@@ -15,7 +15,7 @@ Plataforma para crear la página web de una barbería con agenda de citas en lí
 
 ## Stack
 
-Django 5 · HTMX · Tailwind CSS (compilado en local) · SQLite en desarrollo (PostgreSQL en producción).
+Django 5 · HTMX · Tailwind CSS (compilado en local) · SQLite en desarrollo, PostgreSQL en producción · gunicorn + WhiteNoise.
 
 ## Arranque local
 
@@ -32,7 +32,7 @@ python manage.py runserver
 
 Abre http://localhost:8000/b/el-corte-fino/
 
-Durante el desarrollo de estilos: `npm run css:watch`.
+Durante el desarrollo de estilos: `npm run css:watch`. El CSS compilado (`static/css/app.css`) se sube al repositorio: si cambias clases de Tailwind, ejecuta `npm run css:build` antes del commit.
 
 ## Pruebas
 
@@ -40,9 +40,22 @@ Durante el desarrollo de estilos: `npm run css:watch`.
 python manage.py test
 ```
 
+## Despliegue en Render
+
+1. Crea una cuenta en https://render.com e inicia sesión con GitHub.
+2. **New → Blueprint** y elige el repositorio `barber-saas`. Render lee `render.yaml` y crea la app web y la base de datos PostgreSQL.
+3. Cuando lo pida, define `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD` y `DJANGO_SUPERUSER_EMAIL`: ese será tu usuario de `/admin/`.
+4. Pulsa **Apply**. Cada `push` a `main` vuelve a desplegar solo.
+
+`build.sh` instala dependencias, recopila estáticos, aplica migraciones y crea el superusuario si no existe.
+
+**Imágenes subidas:** el disco de Render se borra en cada despliegue. Para producción configura un almacenamiento compatible con S3 (por ejemplo Cloudflare R2) con las variables `S3_*` de `.env.example`.
+
+**Plan gratuito:** sirve para pruebas y demos. La app se suspende tras un rato sin visitas y tarda en despertar, y la base de datos gratuita tiene fecha de vencimiento. Revisa las condiciones vigentes en Render antes de poner clientes reales.
+
 ## Próximos pasos
 
 - Recordatorios por WhatsApp
 - Cobro de membresía (Wompi / Mercado Pago)
 - Dominio propio / subdominio por barbería
-- Despliegue con PostgreSQL
+- Almacenamiento externo de imágenes (R2/S3)
