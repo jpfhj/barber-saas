@@ -1,0 +1,25 @@
+{
+  "name": "barber-saas",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "css:build": "tailwindcss -i assets/input.css -o static/css/app.css --minify",
+    "css:watch": "tailwindcss -i assets/input.css -o static/css/app.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jpfhj/barber-saas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jpfhj/barber-saas/issues"
+  },
+  "homepage": "https://github.com/jpfhj/barber-saas#readme",
+  "devDependencies": {
+    "htmx.org": "^2.0.4",
+    "tailwindcss": "^3.4.19"
+  },
+  "private": true
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load cop %}
+{% block title %}Reservar · {{ shop.name }}{% endblock %}
+{% block content %}
+<main class="max-w-xl mx-auto px-6 py-10">
+  <a href="{% url 'shops:shop_page' shop.slug %}" class="text-sm text-stone-500">← {{ shop.name }}</a>
+  <h1 class="text-3xl font-bold mt-2 mb-6">Reserva tu cita</h1>
+  <div class="space-y-4" hx-get="{% url 'bookings:slots' shop.slug %}" hx-trigger="change" hx-target="#slots" hx-include="this">
+    <label class="block">Servicio
+      <select name="service" class="w-full border rounded-lg px-3 py-2 mt-1">
+        <option value="">Elige un servicio</option>
+        {% for s in services %}<option value="{{ s.pk }}">{{ s.name }} · {{ s.price|cop }} · {{ s.duration_minutes }} min</option>{% endfor %}
+      </select>
+    </label>
+    <label class="block">Barbero
+      <select name="barber" class="w-full border rounded-lg px-3 py-2 mt-1">
+        <option value="">Elige un barbero</option>
+        {% for b in barbers %}<option value="{{ b.pk }}">{{ b.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="block">Fecha
+      <input type="date" name="date" min="{{ today }}" class="w-full border rounded-lg px-3 py-2 mt-1">
+    </label>
+  </div>
+  <div id="slots" class="mt-6"></div>
+</main>
+{% endblock %}

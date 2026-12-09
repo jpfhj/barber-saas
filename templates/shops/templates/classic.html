@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load cop %}
+{% block title %}{{ shop.name }}{% endblock %}
+{% block head %}<style>:root{--primary:{{ shop.primary_color }};--accent:{{ shop.accent_color }}}</style>{% endblock %}
+{% block content %}
+<header class="text-white" style="background:var(--primary)">
+  <div class="max-w-4xl mx-auto px-6 py-20 text-center">
+    {% if shop.logo %}<img src="{{ shop.logo.url }}" alt="{{ shop.name }}" class="h-20 mx-auto mb-6">{% endif %}
+    <h1 class="text-5xl font-bold">{{ shop.name }}</h1>
+    {% if shop.tagline %}<p class="mt-3 text-lg opacity-80">{{ shop.tagline }}</p>{% endif %}
+    <a href="{% url 'bookings:booking_page' shop.slug %}" class="inline-block mt-8 rounded-full px-8 py-3 font-semibold text-white" style="background:var(--accent)">Reservar cita</a>
+  </div>
+</header>
+<main class="max-w-4xl mx-auto px-6 py-12 space-y-14">
+  {% if shop.description %}<section><p class="text-lg text-stone-700">{{ shop.description|linebreaksbr }}</p></section>{% endif %}
+  <section>
+    <h2 class="text-2xl font-bold mb-4">Servicios</h2>
+    <ul class="divide-y bg-white rounded-xl shadow-sm">
+      {% for s in services %}
+      <li class="flex justify-between px-5 py-4"><span>{{ s.name }} <span class="text-stone-500 text-sm">· {{ s.duration_minutes }} min</span></span><span class="font-semibold">{{ s.price|cop }}</span></li>
+      {% empty %}<li class="px-5 py-4 text-stone-500">Pronto publicaremos nuestros servicios.</li>{% endfor %}
+    </ul>
+  </section>
+  {% if barbers %}
+  <section>
+    <h2 class="text-2xl font-bold mb-4">Nuestro equipo</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      {% for b in barbers %}
+      <div class="bg-white rounded-xl shadow-sm p-4 text-center">
+        {% if b.photo %}<img src="{{ b.photo.url }}" alt="{{ b.name }}" class="w-24 h-24 rounded-full object-cover mx-auto">{% endif %}
+        <p class="mt-2 font-semibold">{{ b.name }}</p><p class="text-sm text-stone-500">{{ b.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <section class="text-stone-700">
+    <h2 class="text-2xl font-bold mb-4">Visítanos</h2>
+    <p>{{ shop.address }}{% if shop.city %}, {{ shop.city }}{% endif %}</p>
+    <p>Horario: {{ shop.opening_time|time:"g:i A" }} – {{ shop.closing_time|time:"g:i A" }}</p>
+    <div class="mt-4 flex gap-3">
+      {% if shop.whatsapp %}<a href="https://wa.me/{{ shop.whatsapp }}" class="rounded-lg bg-green-600 text-white px-4 py-2">WhatsApp</a>{% endif %}
+      {% if shop.instagram %}<a href="https://instagram.com/{{ shop.instagram }}" class="rounded-lg bg-stone-900 text-white px-4 py-2">Instagram</a>{% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

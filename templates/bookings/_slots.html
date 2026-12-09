@@ -1,0 +1,24 @@
+{% if not ready %}
+  <p class="text-stone-500">Elige servicio, barbero y fecha para ver las horas disponibles.</p>
+{% elif not slots %}
+  <p class="text-stone-500">No hay horas disponibles ese día. Prueba otra fecha.</p>
+{% else %}
+<form method="post" action="{% url 'bookings:book' barber.barbershop.slug %}" class="space-y-4">
+  {% csrf_token %}
+  <input type="hidden" name="barber" value="{{ barber.pk }}">
+  <input type="hidden" name="service" value="{{ service.pk }}">
+  <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+  <p class="font-semibold">Horas disponibles</p>
+  <div class="grid grid-cols-4 gap-2">
+    {% for t in slots %}
+    <label class="cursor-pointer"><input type="radio" name="start_time" value="{{ t|time:'H:i' }}" class="peer sr-only" required>
+      <span class="block text-center border rounded-lg py-2 peer-checked:bg-stone-900 peer-checked:text-white">{{ t|time:"g:i A" }}</span></label>
+    {% endfor %}
+  </div>
+  <input name="name" placeholder="Tu nombre" class="w-full border rounded-lg px-3 py-2" required>
+  <input name="phone" placeholder="Celular / WhatsApp" class="w-full border rounded-lg px-3 py-2" required>
+  <label class="flex gap-2 text-sm text-stone-600"><input type="checkbox" name="data_consent" required>
+    Autorizo el tratamiento de mis datos personales para gestionar mi cita.</label>
+  <button class="w-full rounded-lg bg-stone-900 text-white py-3 font-semibold">Confirmar reserva</button>
+</form>
+{% endif %}

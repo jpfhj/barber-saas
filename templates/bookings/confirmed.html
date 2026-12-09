@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="max-w-xl mx-auto px-6 py-20 text-center">
+  <h1 class="text-3xl font-bold">¡Cita reservada!</h1>
+  <p class="mt-4 text-stone-700">{{ appointment.service.name }} con {{ appointment.barber.name }}<br>
+    {{ appointment.date|date:"l j \d\e F" }} a las {{ appointment.start_time|time:"g:i A" }}</p>
+  <p class="mt-2 text-stone-500">{{ shop.name }} · {{ shop.address }}</p>
+  <a href="{% url 'shops:shop_page' shop.slug %}" class="inline-block mt-8 underline">Volver</a>
+</main>
+{% endblock %}
